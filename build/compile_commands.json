@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/eerka/Desktop/linux_programy/raymc/build",
+  "command": "/usr/bin/cc -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -DUSE_LIBTYPE_SHARED  -std=gnu11 -o CMakeFiles/raymc.dir/main.c.o -c /home/eerka/Desktop/linux_programy/raymc/main.c",
+  "file": "/home/eerka/Desktop/linux_programy/raymc/main.c",
+  "output": "CMakeFiles/raymc.dir/main.c.o"
+}
+]

@@ -1,0 +1,3 @@
+/home/eerka/Desktop/linux_programy/raymc/build/CMakeFiles/raymc.dir
+/home/eerka/Desktop/linux_programy/raymc/build/CMakeFiles/edit_cache.dir
+/home/eerka/Desktop/linux_programy/raymc/build/CMakeFiles/rebuild_cache.dir
