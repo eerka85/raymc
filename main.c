@@ -1,35 +1,59 @@
 #include "raylib.h"
 #include <string.h>
 
-//macros
-#define DEFAULT_FONT 20
-#define NO_OF_CREATED_CHOICES   15
+#include "macros.h"
  
 //typedef
-typedef struct {
-    const char *label;
-} Choice;
+typedef enum {
+    STATE_MENU,
+    STATE_CRAFT,
+        STATE_HELMET,
+        STATE_CHESTPLATE,
+        STATE_LEGGINS,
+        STATE_BOOTS,
+        STATE_SWORD,
+        STATE_PICKAXE,
+        STATE_AXE,
+        STATE_BACKPACK,
+    STATE_MINE,
+        STATE_WOOD_MINE,
+        STATE_IRON_MINE,
+        STATE_DIAMONDS_MINE,
+    STATE_FIGHT,
+        STATE_BOSS,
+            STATE_SAMURAI,
+            STATE_MAGE,
+            STATE_TANK,
+            STATE_ASSASSIN,
+            STATE_RANDOM_BOSS,
+        STATE_EXPLORE_PLAINS,
+        STATE_EXPLORE_CAVES,
+    STATE_INVENTORY,
+    STATE_GAMBA,
+    STATE_BASE,
+        STATE_VILLAGERS,
+            STATE_RICH_VILLAGER,
+            STATE_FARMER_VILLAGER,
+            STATE_ADVENTURE_VILLAGER,
+        STATE_SLEEP,
+    STATE_SAVE_AND_LEAVE,
+    STATE_LEAVE,
+    STATE_SAVE,
+    STATE_LOAD,
+    STATE_ENTER_GAME,
+    STATE_DEATH,
+    STATE_ERR
+} State;
 
-typedef struct {
-    const char *main_label;
-    Choice     choices[NO_OF_CREATED_CHOICES];
-    int        total;
-    int        pos_menu;
-} Menu;
+#include "typedef.h"
 
 //RAYLIB FUNCTIONS
 int centre_width_screen(int width);
 int centre_height_screen(int height);
+
 void draw_menu(Menu drawn_menu);
+int move_in_menu(Menu * using_menu);
 
-
-//typdef declaration
-Menu craft_menu = {
-    "crafting table",
-    { {"0. LEAVE"}, {"1. HELMET (5 iron/dia)"}, {"2. CHESTPLATE (8 iron/dia)"}, {"3. LEGGINS (7 iron/dia)"}, {"4. BOOTS (4 iron/dia)"}, {"5. SWORD (2 iron/dia) + (1 wood)"}, {"6. PICKAXE (3 iron/dia) + (2 wood)"}, {"7. AXE (3 iron/dia) + (2 wood)"}, {"8. BACKPACK (5 leather)"} },
-    9,
-    0 //pos
-};
 
 int main(void)
 {
@@ -40,7 +64,7 @@ int main(void)
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        draw_menu(craft_menu);
+        draw_menu(main_menu);
         EndDrawing();
     }
 
@@ -58,10 +82,47 @@ int centre_height_screen(int height){
 
 void draw_menu(Menu drawn_menu){
     int total_height = (drawn_menu.total * DEFAULT_FONT) + ((drawn_menu.total - 1) * (DEFAULT_FONT / 2));
+    Color color_text = DARKGRAY;
 
-    DrawText(drawn_menu.main_label, centre_width_screen(strlen(drawn_menu.main_label) * (DEFAULT_FONT / 2)), centre_height_screen(total_height) - DEFAULT_FONT * 1.5, DEFAULT_FONT, DARKGRAY);
+    DrawText(drawn_menu.main_label, centre_width_screen(strlen(drawn_menu.main_label) * (DEFAULT_FONT / 2)), centre_height_screen(total_height) - DEFAULT_FONT * 3 , DEFAULT_FONT, DARKBLUE);
 
     for(int i = 0; i < drawn_menu.total; i++){
-        DrawText(drawn_menu.choices[i].label, centre_width_screen(strlen(drawn_menu.choices[i].label) * (DEFAULT_FONT / 2)), centre_height_screen(total_height) + (i * (DEFAULT_FONT * 1.5)), DEFAULT_FONT, DARKBLUE);
+        color_text = DARKGRAY;
+        if(i == drawn_menu.pos_menu) color_text = RED;
+        DrawText(drawn_menu.choices[i].label, centre_width_screen(strlen(drawn_menu.choices[i].label) * (DEFAULT_FONT / 2)), centre_height_screen(total_height) + (i * (DEFAULT_FONT * 1.5)), DEFAULT_FONT, color_text);
+    }
+}
+
+int move_in_menu(Menu * using_menu){
+    if(IsKeyPressed(KEY_ENTER)){
+        return 1;
+    }
+    else if(IsKeyDown(KEY_DOWN)){
+        if(using_menu->pos_menu == using_menu->total -1){
+            using_menu->pos_menu = 0;
+        }
+        else{
+            using_menu->pos_menu++;
+        }
+    }
+    else if(IsKeyDown(KEY_UP)){
+        if(using_menu->pos_menu == 0){
+            using_menu->pos_menu = using_menu->total -1;
+        }
+        else{
+            using_menu->pos_menu--;
+        }
+    }
+    return 0;
+}
+
+State handle_normal_menus(Menu *using_menu, MenuMap map[]/*, MenuPrinter print_menu_function*/){
+    if(move_in_menu(using_menu)){
+        for(int i = 0; i < using_menu->total; i++) {
+            if(using_menu->pos_menu == map[i].position) {
+                return map[i].result_state;
+            }
+        }
+        return STATE_ERR;
     }
 }

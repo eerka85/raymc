@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(raymc C)
 
-set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD 11) #no rust no respect :( - hulisuis
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
