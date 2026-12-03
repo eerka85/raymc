@@ -53,10 +53,10 @@ int centre_height_screen(int height);
 
 void draw_menu(Menu drawn_menu);
 int move_in_menu(Menu * using_menu);
+State handle_normal_menus(Menu *using_menu, MenuMap map[]/*, MenuPrinter print_menu_function*/);
 
 
-int main(void)
-{
+int main(void){
     SetConfigFlags(FLAG_FULLSCREEN_MODE);
     InitWindow(800, 450, "raymc");
     SetTargetFPS(60);
@@ -64,7 +64,7 @@ int main(void)
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        draw_menu(main_menu);
+        handle_normal_menus(&main_menu, MAP_main_menu);
         EndDrawing();
     }
 
@@ -97,7 +97,7 @@ int move_in_menu(Menu * using_menu){
     if(IsKeyPressed(KEY_ENTER)){
         return 1;
     }
-    else if(IsKeyDown(KEY_DOWN)){
+    else if(IsKeyPressed(KEY_DOWN)){
         if(using_menu->pos_menu == using_menu->total -1){
             using_menu->pos_menu = 0;
         }
@@ -105,7 +105,7 @@ int move_in_menu(Menu * using_menu){
             using_menu->pos_menu++;
         }
     }
-    else if(IsKeyDown(KEY_UP)){
+    else if(IsKeyPressed(KEY_UP)){
         if(using_menu->pos_menu == 0){
             using_menu->pos_menu = using_menu->total -1;
         }
@@ -117,6 +117,7 @@ int move_in_menu(Menu * using_menu){
 }
 
 State handle_normal_menus(Menu *using_menu, MenuMap map[]/*, MenuPrinter print_menu_function*/){
+    draw_menu(*using_menu);
     if(move_in_menu(using_menu)){
         for(int i = 0; i < using_menu->total; i++) {
             if(using_menu->pos_menu == map[i].position) {
