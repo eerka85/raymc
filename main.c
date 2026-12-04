@@ -1,4 +1,6 @@
 #include "raylib.h"
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "macros.h"
@@ -52,7 +54,7 @@ int centre_width_screen(int width);
 int centre_height_screen(int height);
 
 void calc_vectors_menu_text(Menu *drawn_menu);
-void draw_menu(Menu drawn_menu);
+void draw_menu(Menu * drawn_menu);
 int move_in_menu(Menu * using_menu);
 State handle_normal_menus(Menu *using_menu, MenuMap map[]/*, MenuPrinter print_menu_function*/);
 
@@ -69,7 +71,7 @@ int main(void){
         EndDrawing();
     }
 
-    CloseWindow();
+    CloseWindow(); 
     return 0;
 }
 
@@ -85,24 +87,31 @@ int centre_height_screen(int height){
 void calc_vectors_menu_text(Menu *drawn_menu){
     int total_height = (drawn_menu->total * DEFAULT_FONT) + ((drawn_menu->total - 1) * (DEFAULT_FONT / 2));
 
-    drawn_menu->buttons[0].x = centre_width_screen(strlen(drawn_menu->main_label) * (DEFAULT_FONT / 2));
+    drawn_menu->buttons[0].width = MeasureText(drawn_menu->main_label, DEFAULT_FONT);     // main label
+    drawn_menu->buttons[0].height = DEFAULT_FONT;
+    drawn_menu->buttons[0].x = centre_width_screen(drawn_menu->buttons[0].width);
     drawn_menu->buttons[0].y = centre_height_screen(total_height) - DEFAULT_FONT * 3;
-    for(int i = 0; i < drawn_menu->total; i++){
-        drawn_menu->buttons[i+1].x = centre_width_screen(strlen(drawn_menu->choices[i].label) * (DEFAULT_FONT / 2));
+
+    for(int i = 0; i < drawn_menu->total; i++){                                                          //choices
+        drawn_menu->buttons[i+1].width = MeasureText(drawn_menu->choices[i].label, DEFAULT_FONT);
+        drawn_menu->buttons[i+1].height = DEFAULT_FONT;
+        drawn_menu->buttons[i+1].x = centre_width_screen(drawn_menu->buttons[i+1].width);
         drawn_menu->buttons[i+1].y = centre_height_screen(total_height) + (i * (DEFAULT_FONT * 1.5));
     }
 }
 
-void draw_menu(Menu drawn_menu){
+void draw_menu(Menu *drawn_menu){
     Color color_text = DARKGRAY;
-    calc_vectors_menu_text(&drawn_menu);
+    calc_vectors_menu_text(drawn_menu);
 
-    DrawText(drawn_menu.main_label, drawn_menu.buttons[0].x, drawn_menu.buttons[0].y , DEFAULT_FONT, DARKBLUE);
+    //DrawRectangleRec(drawn_menu.buttons[0], BLUE);
+    DrawText(drawn_menu->main_label, drawn_menu->buttons[0].x, drawn_menu->buttons[0].y , DEFAULT_FONT, DARKBLUE);
 
-    for(int i = 0; i < drawn_menu.total; i++){
+    for(int i = 0; i < drawn_menu->total; i++){
         color_text = DARKGRAY;
-        if(i == drawn_menu.pos_menu) color_text = RED;
-        DrawText(drawn_menu.choices[i].label, drawn_menu.buttons[i+1].x, drawn_menu.buttons[i+1].y, DEFAULT_FONT, color_text);
+        if(i == drawn_menu->pos_menu) color_text = RED;
+        //DrawRectangleRec(drawn_menu->buttons[i+1], LIGHTGRAY);
+        DrawText(drawn_menu->choices[i].label, drawn_menu->buttons[i+1].x, drawn_menu->buttons[i+1].y, DEFAULT_FONT, color_text);
     }
 }
 
@@ -126,11 +135,21 @@ int move_in_menu(Menu * using_menu){
             using_menu->pos_menu--;
         }
     }
+    else{
+        for(int i = 0; i < using_menu->total; i++){
+            if(CheckCollisionPointRec(GetMousePosition(), using_menu->buttons[i+1])){
+                using_menu->pos_menu = i;
+                if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+                    exit(67);
+                }
+            }
+        }
+    }
     return 0;
 }
 
 State handle_normal_menus(Menu *using_menu, MenuMap map[]/*, MenuPrinter print_menu_function*/){
-    draw_menu(*using_menu);
+    draw_menu(using_menu);
     if(move_in_menu(using_menu)){
         for(int i = 0; i < using_menu->total; i++) {
             if(using_menu->pos_menu == map[i].position) {

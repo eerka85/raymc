@@ -8,7 +8,7 @@ typedef struct {
 typedef struct {
     const char *main_label;
     Choice     choices[NO_OF_CREATED_CHOICES];
-    Vector2    buttons[NO_OF_CREATED_CHOICES+1];
+    Rectangle    buttons[NO_OF_CREATED_CHOICES+1];
     int        total;
     int        pos_menu;
 } Menu;
