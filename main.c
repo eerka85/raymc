@@ -47,7 +47,7 @@ typedef enum {
     STATE_ERR
 } State;
 
-#include "typedef.h"
+#include "menus.h"
 
 //RAYLIB FUNCTIONS
 int centre_width_screen(int width);
@@ -64,10 +64,11 @@ int main(void){
     InitWindow(800, 450, "raymc");
     SetTargetFPS(60);
 
+
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        handle_normal_menus(&main_menu, MAP_main_menu);
+        handle_normal_menus(&main_menu, MAP_main_menu);        
         EndDrawing();
     }
 
@@ -149,7 +150,7 @@ int move_in_menu(Menu * using_menu){
 }
 
 State handle_normal_menus(Menu *using_menu, MenuMap map[]/*, MenuPrinter print_menu_function*/){
-    draw_menu(using_menu);
+    draw_menu(using_menu); // idk if i should only calc once but the performance isnt bad so i will move it later probs (probs not)
     if(move_in_menu(using_menu)){
         for(int i = 0; i < using_menu->total; i++) {
             if(using_menu->pos_menu == map[i].position) {
