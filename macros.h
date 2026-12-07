@@ -1,4 +1,17 @@
 //macros
 #define DEFAULT_FONT 20
 #define NO_OF_CREATED_CHOICES   15
+#define MAX_PALYER_HP_FIGHTING  10.0f
 #define STATE_THAT_IM_IN_RN     999
+
+#define QUEST_REWARD_FOR_BOSS   20 //half of this is wolf blabla
+
+#define D_SWORD_DMG    2.5f
+#define I_SWORD_DMG    2.0f
+#define BAREHANDED_DMG 1.5f
+
+#define D_ARMOR_PIECE  1.0f
+#define I_ARMOR_PIECE  0.5f
+
+
+#define TANK_DAMAGE_TRESHOLD 2

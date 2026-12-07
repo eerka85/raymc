@@ -4,48 +4,8 @@
 #include <string.h>
 
 #include "macros.h"
- 
-//typedef
-typedef enum {
-    STATE_MENU,
-    STATE_CRAFT,
-        STATE_HELMET,
-        STATE_CHESTPLATE,
-        STATE_LEGGINS,
-        STATE_BOOTS,
-        STATE_SWORD,
-        STATE_PICKAXE,
-        STATE_AXE,
-        STATE_BACKPACK,
-    STATE_MINE,
-        STATE_WOOD_MINE,
-        STATE_IRON_MINE,
-        STATE_DIAMONDS_MINE,
-    STATE_FIGHT,
-        STATE_BOSS,
-            STATE_SAMURAI,
-            STATE_MAGE,
-            STATE_TANK,
-            STATE_ASSASSIN,
-            STATE_RANDOM_BOSS,
-        STATE_EXPLORE_PLAINS,
-        STATE_EXPLORE_CAVES,
-    STATE_INVENTORY,
-    STATE_GAMBA,
-    STATE_BASE,
-        STATE_VILLAGERS,
-            STATE_RICH_VILLAGER,
-            STATE_FARMER_VILLAGER,
-            STATE_ADVENTURE_VILLAGER,
-        STATE_SLEEP,
-    STATE_SAVE_AND_LEAVE,
-    STATE_LEAVE,
-    STATE_SAVE,
-    STATE_LOAD,
-    STATE_ENTER_GAME,
-    STATE_DEATH,
-    STATE_ERR
-} State;
+
+#include "typedef.h"
 
 #include "menus.h"
 
@@ -64,11 +24,24 @@ int main(void){
     InitWindow(800, 450, "raymc");
     SetTargetFPS(60);
 
+    materials.current_status = STATE_MENU;
 
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        handle_normal_menus(&main_menu, MAP_main_menu);        
+        
+            switch(materials.current_status){
+                case STATE_MENU:
+                    materials.current_status = handle_normal_menus(&main_menu, MAP_main_menu);
+                break;
+                case STATE_CRAFT:
+                    materials.current_status = handle_normal_menus(&craft_menu, MAP_craft_menu);    
+                break;
+                default:
+                    materials.current_status = STATE_ERR;
+                break;
+            }
+
         EndDrawing();
     }
 
@@ -159,5 +132,6 @@ State handle_normal_menus(Menu *using_menu, MenuMap map[]/*, MenuPrinter print_m
         }
         return STATE_ERR;
     }
+    else return materials.current_status;
 }
 
