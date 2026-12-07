@@ -61,8 +61,8 @@ int centre_height_screen(int height){
 void calc_vectors_menu_text(Menu *drawn_menu){
     int total_height = (drawn_menu->total * DEFAULT_FONT) + ((drawn_menu->total - 1) * (DEFAULT_FONT / 2));
 
-    drawn_menu->buttons[0].width = MeasureText(drawn_menu->main_label, DEFAULT_FONT);     // main label
-    drawn_menu->buttons[0].height = DEFAULT_FONT;
+    drawn_menu->buttons[0].width = MeasureText(drawn_menu->main_label, DEFAULT_FONT * 1.5);     // main label
+    drawn_menu->buttons[0].height = DEFAULT_FONT * 1.5;
     drawn_menu->buttons[0].x = centre_width_screen(drawn_menu->buttons[0].width);
     drawn_menu->buttons[0].y = centre_height_screen(total_height) - DEFAULT_FONT * 3;
 
@@ -70,7 +70,7 @@ void calc_vectors_menu_text(Menu *drawn_menu){
         drawn_menu->buttons[i+1].width = MeasureText(drawn_menu->choices[i].label, DEFAULT_FONT);
         drawn_menu->buttons[i+1].height = DEFAULT_FONT;
         drawn_menu->buttons[i+1].x = centre_width_screen(drawn_menu->buttons[i+1].width);
-        drawn_menu->buttons[i+1].y = centre_height_screen(total_height) + (i * (DEFAULT_FONT * 1.5));
+        drawn_menu->buttons[i+1].y = centre_height_screen(total_height) + (i * (DEFAULT_FONT * 2)); // space between lines is the number at the end minus 1? i think
     }
 }
 
@@ -79,7 +79,7 @@ void draw_menu(Menu *drawn_menu){
     calc_vectors_menu_text(drawn_menu);
 
     //DrawRectangleRec(drawn_menu.buttons[0], BLUE);
-    DrawText(drawn_menu->main_label, drawn_menu->buttons[0].x, drawn_menu->buttons[0].y , DEFAULT_FONT, DARKBLUE);
+    DrawText(drawn_menu->main_label, drawn_menu->buttons[0].x, drawn_menu->buttons[0].y , DEFAULT_FONT * 1.5, DARKBLUE);
 
     for(int i = 0; i < drawn_menu->total; i++){
         color_text = DARKGRAY;
