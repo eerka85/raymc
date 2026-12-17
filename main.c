@@ -26,6 +26,7 @@ int just_print(char sequence[], ...);
 
 
 
+
 int main(void){
     SetConfigFlags(FLAG_FULLSCREEN_MODE);
     InitWindow(800, 450, "raymc");
@@ -36,8 +37,7 @@ int main(void){
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(RAYWHITE);
-            just_print("ahoj %s jak se %lf blaaaaaaaaaaaaaaaaaaaaaa", "Honzoooooo", 1651.54);
-           /* switch(materials.current_status){
+            switch(materials.current_status){
                 case STATE_MENU:
                     materials.current_status = handle_normal_menus(&main_menu, MAP_main_menu);
                 break;
@@ -55,7 +55,7 @@ int main(void){
                 default:
                     materials.current_status = STATE_ERR;
                 break;
-            }*/
+            }
 
         EndDrawing();
     }
@@ -159,7 +159,6 @@ int int_nof_digits(int number){
     }
     return x;
 }
-
 
 int just_print(char sequence[], ...){
     va_list ap;
@@ -266,31 +265,16 @@ int just_print(char sequence[], ...){
     return args_done;
 }
 
-/*State D_or_I_menu_plus_craft(State where_am_i_state, What_do_i_craft_please variant){
-    draw_menu(&D_or_I_menu);
-    if(move_in_menu(&D_or_I_menu)){
-        switch(D_or_I_menu.pos_menu){
-            case 0:
-                return STATE_CRAFT;
-            break;
 
-            case 1: //craft iron variant
-                craft_me_pls(variant);
-                return STATE_CRAFT;
-            break;
-
-            case 2: //craft diamond variant
-                craft_me_pls(variant +1);
-                return STATE_CRAFT;
-            break;
-
-            default:
-                return STATE_ERR;
-            break;
-        }
-    }
-    else{
-        return where_am_i_state;
-    }
-}
+/*TODO LIST
+ - saving
+ - new crafting system
+ - regroup State, materials etc.
+ - mines and crafting animation / skill check?
+ - menus background
+ - speech bubble with villager heads?
+ - REDO whole fighting (ui at least and sum skill check perchance)
+ - sliders
+ - 
+ -
 */
