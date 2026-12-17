@@ -15,3 +15,17 @@
 
 
 #define TANK_DAMAGE_TRESHOLD 2
+
+
+
+#define grow_jupr()                                               \
+            ({                                                    \
+                cap *= 2;                                         \
+                char * grown = realloc(printed_sequence, cap);    \
+                if(grown == NULL){                                \
+                    va_end(ap);                                   \
+                    free(printed_sequence);                       \
+                    return -2;                                    \
+                }                                                 \
+                printed_sequence = grown;                         \
+            })

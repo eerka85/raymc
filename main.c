@@ -1,4 +1,7 @@
+// (.)(.)
 #include "raylib.h"
+#include <stdarg.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -18,6 +21,10 @@ void draw_menu(Menu * drawn_menu);
 int move_in_menu(Menu * using_menu);
 State handle_normal_menus(Menu *using_menu, MenuMap map[]/*, MenuPrinter print_menu_function*/);
 
+int int_nof_digits(int number);
+int just_print(char sequence[], ...);
+
+
 
 int main(void){
     SetConfigFlags(FLAG_FULLSCREEN_MODE);
@@ -29,18 +36,26 @@ int main(void){
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        
-            switch(materials.current_status){
+            just_print("ahoj %s jak se %lf blaaaaaaaaaaaaaaaaaaaaaa", "Honzoooooo", 1651.5);
+           /* switch(materials.current_status){
                 case STATE_MENU:
                     materials.current_status = handle_normal_menus(&main_menu, MAP_main_menu);
                 break;
                 case STATE_CRAFT:
                     materials.current_status = handle_normal_menus(&craft_menu, MAP_craft_menu);    
                 break;
+
+                case STATE_ERR:
+                    DrawText("something went wrong", centre_width_screen(MeasureText("something went wrong", DEFAULT_FONT *2 )), centre_height_screen(DEFAULT_FONT*2), DEFAULT_FONT * 2, BLACK);
+                    if(IsKeyPressed(KEY_ENTER) || IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+                        materials.current_status = STATE_MENU;
+                        break;
+                    }
+                break;
                 default:
                     materials.current_status = STATE_ERR;
                 break;
-            }
+            }*/
 
         EndDrawing();
     }
@@ -114,7 +129,7 @@ int move_in_menu(Menu * using_menu){
             if(CheckCollisionPointRec(GetMousePosition(), using_menu->buttons[i+1])){
                 using_menu->pos_menu = i;
                 if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
-                    exit(67);
+                    return 1;
                 }
             }
         }
@@ -135,3 +150,147 @@ State handle_normal_menus(Menu *using_menu, MenuMap map[]/*, MenuPrinter print_m
     else return materials.current_status;
 }
 
+int int_nof_digits(int number){
+    int x = 0;
+    if(number < 0) number *= -1;
+    while(number != 0){
+        number = number / 10;
+        x++;
+    }
+    return x;
+}
+
+
+int just_print(char sequence[], ...){
+    va_list ap;
+    va_start(ap, sequence);
+
+    size_t cap = 2;
+    size_t last = 0;
+    char * printed_sequence = malloc(cap);
+
+    if(printed_sequence == NULL){
+        va_end(ap);
+        free(printed_sequence);
+        return -1;
+    }
+    
+    printed_sequence[0] = '\0';
+
+
+    int args_done = 0;
+
+
+    for(int i = 0; sequence[i] != '\0'; i++){
+        if(sequence[i] == '%'){
+            switch(sequence[i+1]){
+                case 's': {
+                    char * string_arg = va_arg(ap, char *);
+                    size_t arg_len = strlen(string_arg);
+
+                    if(last + arg_len + 1 > cap){
+                        grow_jupr();
+                    }
+
+                    memcpy(&printed_sequence[last], string_arg, arg_len);
+                    last += arg_len;
+                break;
+                }
+
+                case 'd':
+                case 'i': {
+                    int int_arg = va_arg(ap, int);
+                    size_t arg_len = int_nof_digits(int_arg);
+
+                    if(last + arg_len + 1 > cap){
+                        grow_jupr();
+                    }
+
+                    snprintf(&printed_sequence[last], arg_len+1, "%d", int_arg);
+                    last += arg_len;
+                break;
+                }
+
+                case 'l': {
+                   switch(sequence[i+2]) {
+                        case 'f': {
+                            double double_arg = va_arg(ap, double);
+                            size_t arg_len = int_nof_digits(double_arg) + 7;
+
+                            if(last + arg_len + 1 > cap){
+                                grow_jupr();
+                            }
+
+                            snprintf(&printed_sequence[last], arg_len +1, "%lf", double_arg);
+                            last += arg_len;
+                        break;
+                        }
+                   }
+                break;
+                }
+
+
+
+                default: {
+                    if(last + 1 > cap){
+                        grow_jupr();
+                    }
+                    printed_sequence[last] = sequence[i];
+                    last++;
+                    i--; //so that it doesnt delete the char after % 
+                    args_done--; //doesnt count
+                break;
+                }
+            }
+            i++;
+            args_done++;
+        }
+        else{
+            if(last + 1 > cap){
+                grow_jupr();
+            }
+            printed_sequence[last] = sequence[i];
+            last++;
+        }
+        
+        printed_sequence[last] = '\0';
+    }
+    
+
+    
+
+
+    DrawText(printed_sequence, centre_width_screen(MeasureText(printed_sequence, DEFAULT_FONT *2)), centre_height_screen(DEFAULT_FONT *2), DEFAULT_FONT *2, BLACK);
+    free(printed_sequence);
+    va_end(ap);
+    return args_done;
+}
+
+/*State D_or_I_menu_plus_craft(State where_am_i_state, What_do_i_craft_please variant){
+    draw_menu(&D_or_I_menu);
+    if(move_in_menu(&D_or_I_menu)){
+        switch(D_or_I_menu.pos_menu){
+            case 0:
+                return STATE_CRAFT;
+            break;
+
+            case 1: //craft iron variant
+                craft_me_pls(variant);
+                return STATE_CRAFT;
+            break;
+
+            case 2: //craft diamond variant
+                craft_me_pls(variant +1);
+                return STATE_CRAFT;
+            break;
+
+            default:
+                return STATE_ERR;
+            break;
+        }
+    }
+    else{
+        return where_am_i_state;
+    }
+}
+*/
