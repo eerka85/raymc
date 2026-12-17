@@ -29,3 +29,5 @@
                 }                                                 \
                 printed_sequence = grown;                         \
             })
+
+#define DOUBLE_DIGITS 4

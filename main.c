@@ -36,7 +36,7 @@ int main(void){
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(RAYWHITE);
-            just_print("ahoj %s jak se %lf blaaaaaaaaaaaaaaaaaaaaaa", "Honzoooooo", 1651.5);
+            just_print("ahoj %s jak se %lf blaaaaaaaaaaaaaaaaaaaaaa", "Honzoooooo", 1651.54);
            /* switch(materials.current_status){
                 case STATE_MENU:
                     materials.current_status = handle_normal_menus(&main_menu, MAP_main_menu);
@@ -215,7 +215,7 @@ int just_print(char sequence[], ...){
                    switch(sequence[i+2]) {
                         case 'f': {
                             double double_arg = va_arg(ap, double);
-                            size_t arg_len = int_nof_digits(double_arg) + 7;
+                            size_t arg_len = int_nof_digits(double_arg) + 1 + DOUBLE_DIGITS;
 
                             if(last + arg_len + 1 > cap){
                                 grow_jupr();
