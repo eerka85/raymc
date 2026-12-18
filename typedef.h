@@ -48,7 +48,7 @@ typedef enum {
     F_STATE_TAME,
     F_STATE_LEAVE,
     F_STATE_WIN 
-} Fighting_state;
+} FightingState;
 
 typedef enum {
     I_HELMET,
@@ -67,7 +67,7 @@ typedef enum {
     D_AXE,
     BACKPACK,
     TOTAL_CRAFTING_ITEMS
-} What_do_i_craft_please;
+} WhatDoICraftPlease;
 
 typedef enum {
     QUEST_NONE,
@@ -85,7 +85,7 @@ typedef struct {
     int reward_emeralds;
     char * name;
     int complete_or_nah;
-} Whole_quest;
+} WholeQuest;
 
 
 typedef struct {
@@ -95,66 +95,99 @@ typedef struct {
 	int wood;
 	int iron;
 	int diamonds;
-} Crafting_materials;
+} CraftingMaterials;
 
 typedef struct {
-    What_do_i_craft_please Crafting_item_name;
-    Crafting_materials needed_materials;
-} Crafting_item;
+    WhatDoICraftPlease crafting_item_name;
+    CraftingMaterials needed_materials;
+} CraftingItem;
 
-Crafting_item recipe_book[] = {
-    [0] =  { .Crafting_item_name = I_HELMET,       .needed_materials = { .iron = 5 } },      
-    [1] =  { .Crafting_item_name = D_HELMET,       .needed_materials = { .diamonds = 5 } },  
-    [2] =  { .Crafting_item_name = I_CHESTPLATE,   .needed_materials = { .iron = 8 } },      
-    [3] =  { .Crafting_item_name = D_CHESTPLATE,   .needed_materials = { .diamonds = 8 } },  
-    [4] =  { .Crafting_item_name = I_LEGGINS,      .needed_materials = { .iron = 7 } },      
-    [5] =  { .Crafting_item_name = D_LEGGINS,      .needed_materials = { .diamonds = 7 } },  
-    [6] =  { .Crafting_item_name = I_BOOTS,        .needed_materials = { .iron = 7 } },      
-    [7] =  { .Crafting_item_name = D_BOOTS,        .needed_materials = { .diamonds = 7 } },
-    [8] =  { .Crafting_item_name = I_SWORD,        .needed_materials = { .iron = 2, .wood = 1} },
-    [9] =  { .Crafting_item_name = D_SWORD,        .needed_materials = { .diamonds = 2, .wood = 1} },
-    [10] = { .Crafting_item_name = I_PICKAXE,      .needed_materials = { .iron = 3, .wood = 2} },
-    [11] = { .Crafting_item_name = D_PICKAXE,      .needed_materials = { .diamonds = 3, .wood = 2} },
-    [12] = { .Crafting_item_name = I_AXE,          .needed_materials = { .iron = 3, .wood = 2} },
-    [13] = { .Crafting_item_name = D_AXE,          .needed_materials = { .diamonds = 3, .wood = 2} },
-    [14] = { .Crafting_item_name = BACKPACK,       .needed_materials = {.leather = 5} }
+typedef enum {
+    DIAMOND,
+    IRON
+}Variant;
+
+typedef struct {
+    Variant variant;
+}Helmet;
+
+typedef struct {
+    Variant variant;
+}Chestplate;
+
+typedef struct {
+    Variant variant;
+}Leggins;
+
+typedef struct {
+    Variant variant;
+}Boots;
+
+typedef struct {
+    Variant variant;
+}Pickaxe;
+
+typedef struct {
+    Variant variant;
+}Axe;
+
+typedef struct {
+    Variant variant;
+}Sword;
+
+
+typedef struct {
+    Helmet helmet;
+    Chestplate chestplate;
+    Leggins leggins;
+    Boots boots;
+}Armor;
+
+typedef struct {
+    Pickaxe pickaxe;
+    Axe axe;
+    Sword sword;
+}Tools;
+
+typedef struct {
+    int no_of_TANKs_defeated;
+    int no_of_SAMURAI_defeated;
+    int no_of_MAGES_defeated;
+    int no_of_ASSASSIN_defeated;
+}NoOfBossesDefeated;
+
+CraftingItem recipe_book[] = {
+    [0] =  { .crafting_item_name = I_HELMET,       .needed_materials = { .iron = 5 } },      
+    [1] =  { .crafting_item_name = D_HELMET,       .needed_materials = { .diamonds = 5 } },  
+    [2] =  { .crafting_item_name = I_CHESTPLATE,   .needed_materials = { .iron = 8 } },      
+    [3] =  { .crafting_item_name = D_CHESTPLATE,   .needed_materials = { .diamonds = 8 } },  
+    [4] =  { .crafting_item_name = I_LEGGINS,      .needed_materials = { .iron = 7 } },      
+    [5] =  { .crafting_item_name = D_LEGGINS,      .needed_materials = { .diamonds = 7 } },  
+    [6] =  { .crafting_item_name = I_BOOTS,        .needed_materials = { .iron = 7 } },      
+    [7] =  { .crafting_item_name = D_BOOTS,        .needed_materials = { .diamonds = 7 } },
+    [8] =  { .crafting_item_name = I_SWORD,        .needed_materials = { .iron = 2, .wood = 1} },
+    [9] =  { .crafting_item_name = D_SWORD,        .needed_materials = { .diamonds = 2, .wood = 1} },
+    [10] = { .crafting_item_name = I_PICKAXE,      .needed_materials = { .iron = 3, .wood = 2} },
+    [11] = { .crafting_item_name = D_PICKAXE,      .needed_materials = { .diamonds = 3, .wood = 2} },
+    [12] = { .crafting_item_name = I_AXE,          .needed_materials = { .iron = 3, .wood = 2} },
+    [13] = { .crafting_item_name = D_AXE,          .needed_materials = { .diamonds = 3, .wood = 2} },
+    [14] = { .crafting_item_name = BACKPACK,       .needed_materials = {.leather = 5} }
 };  
 
 
 typedef struct {
     char P_name[32];
-    int no_of_TANKs_defeated;
-    int no_of_SAMURAI_defeated;
-    int no_of_MAGES_defeated;
-    int no_of_ASSASSIN_defeated;
+    NoOfBossesDefeated no_of_bosses_defeated;
 	float player_hp_fighting;
-	int bones;
-	int leather;
-	int wool;
-	int wood;
-	int iron;
-	int diamonds;
+	CraftingMaterials crafting_materials;
     int emeralds;
-	int i_helmet;
-	int d_helmet;
-	int i_chestplate;
-	int d_chestplate;
-	int i_leggings;
-	int d_leggings; 
-	int i_boots;
-	int d_boots;
-	int d_sword; 
-	int i_sword;
-	int i_pickaxe;
-	int d_pickaxe;
-	int i_axe;
-	int d_axe;
-    int backpack;
+	Armor armor;
+    Tools tools;
 	int pet_doggos;
     float attack_dmg;
     float protection_armor;
     int call_of_the_night;
-    Fighting_state current_F_state;
+    FightingState current_F_state;
     State current_status;
     Quest active_quest;
     int quest_complete_or_nah;
@@ -169,7 +202,7 @@ typedef struct {
     float attack_dmg;
     int xtra_accuracy;
     //void (*print_monster)();
-    Crafting_materials loottable;
+    CraftingMaterials loottable;
     int emerald_drop;
     bool double_fight;
 } Monster;
@@ -197,41 +230,11 @@ typedef struct {
 
 Materials materials = {
     .P_name = "unnamed one",
-    .no_of_TANKs_defeated = 0,
-    .no_of_SAMURAI_defeated = 0,
-    .no_of_MAGES_defeated = 0,
-    .no_of_ASSASSIN_defeated = 0,
-    .player_hp_fighting = 10.0f,
-    .bones = 0,
-    .leather = 0,
-    .wool = 0,
-    .wood = 0,
-    .iron = 0,
-    .diamonds = 0,
-    .emeralds = 0,
-    .i_helmet = 0,
-    .d_helmet = 0,
-    .i_chestplate = 0,
-    .d_chestplate = 0,
-    .i_leggings = 0,
-    .d_leggings = 0,
-    .i_boots = 0,
-    .d_boots = 0,
-    .d_sword = 0,
-    .i_sword = 0,
-    .i_pickaxe = 0,
-    .d_pickaxe = 0,
-    .i_axe = 0,
-    .d_axe = 0,
-    .backpack = 0,
-    .pet_doggos = 0,
     .attack_dmg = BAREHANDED_DMG,
-    .protection_armor = 0.0f,
     .call_of_the_night = 5,
     .current_F_state = F_STATE_MENU,
     .current_status = STATE_MENU,
-    .active_quest = QUEST_NONE,
-    .quest_complete_or_nah = 0
+    .active_quest = QUEST_NONE
 };
 
 
@@ -338,7 +341,7 @@ Monster double_skeleton = {
     .double_fight = true    
 };
 
-Whole_quest quest_book[] = {
+WholeQuest quest_book[] = {
     [0] = { .name = "No Quest",              .quest_enum = QUEST_NONE,       .what_to_do = "do nothing ig?",                                                  .reward_emeralds = 0},
     [1] = { .name = "Defeat the SAMURAI",    .quest_enum = QUEST_SAMURAI,    .what_to_do = "You must defeat the SAMURAI boss (FIGHT > BOSS > SAMURAI)",       .reward_emeralds = QUEST_REWARD_FOR_BOSS},
     [2] = { .name = "Defeat the MAGE",       .quest_enum = QUEST_MAGE,       .what_to_do = "You must defeat the MAGE boss (FIGHT > BOSS > MAGE)",             .reward_emeralds = QUEST_REWARD_FOR_BOSS},

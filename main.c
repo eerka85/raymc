@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 
 #include "macros.h"
 
@@ -37,6 +38,7 @@ int main(void){
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(RAYWHITE);
+            DrawFPS(0, 0);
             switch(materials.current_status){
                 case STATE_MENU:
                     materials.current_status = handle_normal_menus(&main_menu, MAP_main_menu);
@@ -164,7 +166,7 @@ int just_print(char sequence[], ...){
     va_list ap;
     va_start(ap, sequence);
 
-    size_t cap = 2;
+    size_t cap = 32;
     size_t last = 0;
     char * printed_sequence = malloc(cap);
 
