@@ -32,10 +32,11 @@ int main(void){
     SetConfigFlags(FLAG_FULLSCREEN_MODE);
     InitWindow(800, 450, "raymc");
     SetTargetFPS(60);
+    bool should_quit = false;
 
     materials.current_status = STATE_MENU;
 
-    while (!WindowShouldClose()) {
+    while (!WindowShouldClose() && !should_quit) {
         BeginDrawing();
         ClearBackground(RAYWHITE);
             DrawFPS(0, 0);
@@ -53,6 +54,12 @@ int main(void){
                         materials.current_status = STATE_MENU;
                         break;
                     }
+                break;
+                case STATE_SAVE_AND_LEAVE: //temporary (i hope)
+                    materials.current_status = STATE_LEAVE;
+                break;
+                case STATE_LEAVE:
+                    should_quit = true;
                 break;
                 default:
                     materials.current_status = STATE_ERR;
