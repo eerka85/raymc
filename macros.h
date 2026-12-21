@@ -1,4 +1,6 @@
-//macros
+#ifndef MACROS_H  //macros
+#define MACROS_H
+
 #define DEFAULT_FONT 20
 #define NO_OF_CREATED_CHOICES   15
 #define MAX_PALYER_HP_FIGHTING  10.0f
@@ -31,3 +33,5 @@
             })
 
 #define DOUBLE_DIGITS 4
+
+#endif //MACROS_H

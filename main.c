@@ -20,7 +20,7 @@ int centre_height_screen(int height);
 void calc_vectors_menu_text(Menu *drawn_menu);
 void draw_menu(Menu * drawn_menu);
 int move_in_menu(Menu * using_menu);
-State handle_normal_menus(Menu *using_menu, MenuMap map[]/*, MenuPrinter print_menu_function*/);
+State handle_normal_menus(Menu *using_menu/*, MenuPrinter print_menu_function*/);
 
 int int_nof_digits(int number);
 int just_print(char sequence[], ...);
@@ -41,10 +41,10 @@ int main(void){
             DrawFPS(0, 0);
             switch(materials.current_status){
                 case STATE_MENU:
-                    materials.current_status = handle_normal_menus(&main_menu, MAP_main_menu);
+                    materials.current_status = handle_normal_menus(&main_menu);
                 break;
                 case STATE_CRAFT:
-                    materials.current_status = handle_normal_menus(&craft_menu, MAP_craft_menu);    
+                    materials.current_status = handle_normal_menus(&craft_menu);    
                 break;
 
                 case STATE_ERR:
@@ -139,12 +139,12 @@ int move_in_menu(Menu * using_menu){
     return 0;
 }
 
-State handle_normal_menus(Menu *using_menu, MenuMap map[]/*, MenuPrinter print_menu_function*/){
+State handle_normal_menus(Menu *using_menu/*, MenuPrinter print_menu_function*/){
     draw_menu(using_menu); // idk if i should only calc once but the performance isnt bad so i will move it later probs (probs not)
     if(move_in_menu(using_menu)){
         for(int i = 0; i < using_menu->total; i++) {
-            if(using_menu->pos_menu == map[i].position) {
-                return map[i].result_state;
+            if(using_menu->pos_menu == using_menu->menu_map[i].position) {
+                return using_menu->menu_map[i].result_state;
             }
         }
         return STATE_ERR;

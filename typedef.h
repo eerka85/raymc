@@ -1,4 +1,8 @@
+#ifndef TYPEDEF_H
+#define TYPEDEF_H
+
 #include "macros.h"
+#include <stdbool.h>
 
 typedef enum {
     STATE_MENU,
@@ -349,3 +353,5 @@ WholeQuest quest_book[] = {
     [4] = { .name = "Defeat the ASSASSIN",   .quest_enum = QUEST_ASSASIN,    .what_to_do = "You must defeat the ASSASIN boss (FIGHT > BOSS > ASSASIN)",       .reward_emeralds = QUEST_REWARD_FOR_BOSS},
     [5] = { .name = "Tame a wild wolf",      .quest_enum = QUEST_DOG,        .what_to_do = "You must tame a wild wolf using a bone (FIGHT > EXPLORE PLAINS)", .reward_emeralds = QUEST_REWARD_FOR_BOSS/2}
 };
+
+#endif //TYPEDEF_H
