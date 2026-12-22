@@ -9,7 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/eerka/Desktop/linux_programy/raymc/main.c" "CMakeFiles/raymc.dir/main.c.o" "gcc" "CMakeFiles/raymc.dir/main.c.o.d"
-  "" "raymc" "gcc" "CMakeFiles/raymc.dir/link.d"
+  "" "bin/raymc" "gcc" "CMakeFiles/raymc.dir/link.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

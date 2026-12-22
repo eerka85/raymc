@@ -21,7 +21,7 @@ CMakeFiles/raymc.dir/main.c.o: /home/eerka/Desktop/linux_programy/raymc/main.c \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdbool.h \
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h
 
-raymc: /usr/lib/Scrt1.o \
+bin/raymc: /usr/lib/Scrt1.o \
   /usr/lib/crti.o \
   /usr/lib/crtn.o \
   /usr/lib/libc.so \

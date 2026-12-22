@@ -25,14 +25,19 @@ State handle_normal_menus(Menu *using_menu/*, MenuPrinter print_menu_function*/)
 int int_nof_digits(int number);
 int just_print(char sequence[], ...);
 
+State crafting_table();
 
 
+//TEXTURES??
+Texture2D texture_table;
 
 int main(void){
     SetConfigFlags(FLAG_FULLSCREEN_MODE);
     InitWindow(800, 450, "raymc");
     SetTargetFPS(60);
     bool should_quit = false;
+
+    texture_table = LoadTexture("/home/eerka/Desktop/linux_programy/raymc/assets/crafting.png");
 
     materials.current_status = STATE_MENU;
 
@@ -45,7 +50,7 @@ int main(void){
                     materials.current_status = handle_normal_menus(&main_menu);
                 break;
                 case STATE_CRAFT:
-                    materials.current_status = handle_normal_menus(&craft_menu);    
+                    materials.current_status = crafting_table();   
                 break;
 
                 case STATE_ERR:
@@ -274,11 +279,16 @@ int just_print(char sequence[], ...){
     return args_done;
 }
 
+State crafting_table(){
+    Vector2 Vtable = {.x = centre_width_screen(texture_table.width), .y = centre_height_screen(texture_table.height)};
+    DrawTextureV(texture_table, Vtable, WHITE);
+    return STATE_CRAFT;
+}
 
 /*TODO LIST
  - saving
  - new crafting system
- - regroup State, materials etc.
+ - regroup State, materials etc.                                       DONE
  - mines and crafting animation / skill check?
  - menus background
  - speech bubble with villager heads?

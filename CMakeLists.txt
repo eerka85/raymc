@@ -5,6 +5,8 @@ set(CMAKE_C_STANDARD 11) #no rust no respect :( - hulisuis
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+
 find_package(raylib QUIET)
 
 if (NOT raylib_FOUND)
