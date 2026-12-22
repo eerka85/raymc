@@ -280,8 +280,9 @@ int just_print(char sequence[], ...){
 }
 
 State crafting_table(){
-    Vector2 Vtable = {.x = centre_width_screen(texture_table.width), .y = centre_height_screen(texture_table.height)};
-    DrawTextureV(texture_table, Vtable, WHITE);
+    int texture_muli = 10;
+    Vector2 Vtable = {.x = centre_width_screen(texture_table.width * texture_muli) , .y = centre_height_screen(texture_table.height * texture_muli)};
+    DrawTextureEx(texture_table, Vtable, 0, texture_muli, WHITE);
     return STATE_CRAFT;
 }
 
