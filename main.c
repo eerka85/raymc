@@ -25,11 +25,13 @@ State handle_normal_menus(Menu *using_menu/*, MenuPrinter print_menu_function*/)
 int int_nof_digits(int number);
 int just_print(char sequence[], ...);
 
+int which_box_crafting(Vector2 Vtable, int texture_muli);
 State crafting_table();
 
 
 //TEXTURES??
 Texture2D texture_table;
+Texture2D texture_inventory;
 
 int main(void){
     SetConfigFlags(FLAG_FULLSCREEN_MODE);
@@ -38,6 +40,7 @@ int main(void){
     bool should_quit = false;
 
     texture_table = LoadTexture("/home/eerka/Desktop/linux_programy/raymc/assets/crafting.png");
+    texture_inventory = LoadTexture("/home/eerka/Desktop/linux_programy/raymc/assets/i.png");
 
     materials.current_status = STATE_MENU;
 
@@ -279,10 +282,41 @@ int just_print(char sequence[], ...){
     return args_done;
 }
 
+int which_box_crafting(Vector2 Vtable, int texture_muli){
+
+    int retun = 0;
+    Rectangle box = {Vtable.x + (21 * texture_muli), Vtable.y + (11 * texture_muli), 8 * texture_muli, 8 * texture_muli};
+    for(int i = 0; i < 3; i++){
+        for(int j = 0; j < 3; j++){
+            //DrawRectangleRec(box, RED); //for debug
+            if(CheckCollisionPointRec(GetMousePosition(), box)){
+                return retun;
+            }
+            box.x += box.width + (texture_muli);
+            retun++;
+        }
+        box.x -= (3 * box.width ) + (3 * texture_muli);
+        box.y += box.width + texture_muli;
+    }
+    return -1;
+}
+
 State crafting_table(){
     int texture_muli = 10;
+    int pos_mouse = 0;
     Vector2 Vtable = {.x = centre_width_screen(texture_table.width * texture_muli) , .y = centre_height_screen(texture_table.height * texture_muli)};
     DrawTextureEx(texture_table, Vtable, 0, texture_muli, WHITE);
+    
+
+    if(IsMouseButtonReleased(MOUSE_BUTTON_LEFT)){
+        pos_mouse = which_box_crafting(Vtable, texture_muli);
+        if(pos_mouse != -1){
+            // dat item do pos_mouse
+        }
+
+
+    }
+    
     return STATE_CRAFT;
 }
 
