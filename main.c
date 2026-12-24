@@ -304,8 +304,11 @@ int which_box_crafting(Vector2 Vtable, int texture_muli){
 State crafting_table(){
     int texture_muli = 10;
     int pos_mouse = 0;
+
     Vector2 Vtable = {.x = centre_width_screen(texture_table.width * texture_muli) , .y = centre_height_screen(texture_table.height * texture_muli)};
     DrawTextureEx(texture_table, Vtable, 0, texture_muli, WHITE);
+    Vector2 Vinventory = {.x = centre_width_screen(texture_inventory.width * texture_muli), .y = GetScreenHeight() - (texture_inventory.height * texture_muli)};
+    DrawTextureEx(texture_inventory, Vinventory, 0, texture_muli, WHITE);
     
 
     if(IsMouseButtonReleased(MOUSE_BUTTON_LEFT)){
