@@ -29,7 +29,7 @@ int which_box_crafting(Vector2 Vtable, int texture_muli);
 int which_box_hotbar(Vector2 Vinventory, int texture_muli);
 void draw_items(int texture_muli, ItemHotbar hotbra[]);
 void calc_pos_inventory(Vector2 Vinventory, int texture_muli, ItemHotbar hotbra[], int max);
-State crafting_table();
+State crafting_table(int * picked_item);
 
 
 //TEXTURES??
@@ -49,6 +49,7 @@ int main(void){
     texture_table = LoadTexture("/home/eerka/Desktop/linux_programy/raymc/assets/crafting.png");
     texture_inventory = LoadTexture("/home/eerka/Desktop/linux_programy/raymc/assets/i.png");
     texture_diamond = LoadTexture("/home/eerka/Desktop/linux_programy/raymc/assets/diamond.png");
+    int picked_item = NO_BOX_CRAFTING;
 
     materials.current_status = STATE_MENU;
 
@@ -61,7 +62,7 @@ int main(void){
                     materials.current_status = handle_normal_menus(&main_menu);
                 break;
                 case STATE_CRAFT:
-                    materials.current_status = crafting_table();   
+                    materials.current_status = crafting_table(&picked_item);   
                 break;
 
                 case STATE_ERR:
@@ -326,7 +327,7 @@ void draw_items(int texture_muli, ItemHotbar hotbra[]){
     for(int i = 0; hotbra[i].texture.height != 0; i++){
         DrawTextureEx(hotbra[i].texture, hotbra[i].pos, 0, texture_muli, WHITE);
         snprintf(buffer, 8, "%d", *hotbra[i].ammount);
-        DrawText(buffer, hotbra[i].pos.x, hotbra[i].pos.y, DEFAULT_FONT, BLACK);
+        DrawText(buffer, hotbra[i].pos.x + 3, hotbra[i].pos.y + 3, DEFAULT_FONT, BLACK);
     }
 }
 
@@ -337,9 +338,8 @@ void calc_pos_inventory(Vector2 Vinventory, int texture_muli, ItemHotbar hotbra[
     }
 }
 
-State crafting_table(){
+State crafting_table(int * picked_item){
     int texture_muli = 10;
-    int pos_mouse = 0;
     ItemHotbar hotbra[BOX_IN_HOTBAR] = {
         [0] = {.ammount = &materials.crafting_materials.bones    , .texture = no_texture        },
         [1] = {.ammount = &materials.crafting_materials.leather  , .texture = no_texture        },
@@ -356,7 +356,25 @@ State crafting_table(){
 
     calc_pos_inventory(Vinventory, texture_muli, hotbra,BOX_IN_HOTBAR);
 
+    if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)){
+        if(*picked_item == NO_BOX_CRAFTING){
+            *picked_item = which_box_hotbar(Vinventory, texture_muli);
+        }
+        else{
+            hotbra[*picked_item].pos = GetMousePosition();
+        }
+    }
+    if(IsMouseButtonReleased(MOUSE_BUTTON_LEFT)){
+        if(*picked_item != NO_BOX_CRAFTING){
+                    just_print("%d with %d", which_box_crafting(Vtable, texture_muli), *picked_item); //tmp i need sleep ;-;
+            *picked_item = NO_BOX_CRAFTING;
+        }
+    }
+
+
     draw_items(texture_muli, hotbra);
+
+
     
     
     return STATE_CRAFT;
