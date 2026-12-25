@@ -26,12 +26,18 @@ int int_nof_digits(int number);
 int just_print(char sequence[], ...);
 
 int which_box_crafting(Vector2 Vtable, int texture_muli);
+int which_box_hotbar(Vector2 Vinventory, int texture_muli);
+void draw_items(int texture_muli, ItemHotbar hotbra[]);
+void calc_pos_inventory(Vector2 Vinventory, int texture_muli, ItemHotbar hotbra[], int max);
 State crafting_table();
 
 
 //TEXTURES??
+Texture2D no_texture;
 Texture2D texture_table;
 Texture2D texture_inventory;
+Texture2D texture_diamond;
+
 
 int main(void){
     SetConfigFlags(FLAG_FULLSCREEN_MODE);
@@ -39,8 +45,10 @@ int main(void){
     SetTargetFPS(60);
     bool should_quit = false;
 
+    no_texture = LoadTexture("/home/eerka/Desktop/linux_programy/raymc/assets/no_texture.png");
     texture_table = LoadTexture("/home/eerka/Desktop/linux_programy/raymc/assets/crafting.png");
     texture_inventory = LoadTexture("/home/eerka/Desktop/linux_programy/raymc/assets/i.png");
+    texture_diamond = LoadTexture("/home/eerka/Desktop/linux_programy/raymc/assets/diamond.png");
 
     materials.current_status = STATE_MENU;
 
@@ -298,27 +306,58 @@ int which_box_crafting(Vector2 Vtable, int texture_muli){
         box.x -= (3 * box.width ) + (3 * texture_muli);
         box.y += box.width + texture_muli;
     }
-    return -1;
+    return NO_BOX_CRAFTING;
+}
+
+int which_box_hotbar(Vector2 Vinventory, int texture_muli){
+    Rectangle box = {Vinventory.x + texture_muli, Vinventory.y + texture_muli , 8 * texture_muli, 8 * texture_muli};
+    for(int i = 0; i < 9; i++){
+        if(CheckCollisionPointRec(GetMousePosition(), box)){
+            //DrawRectangleRec(box, RED);
+            return i;
+        }
+        box.x += box.width + texture_muli;
+    }
+    return NO_BOX_CRAFTING;
+}
+
+void draw_items(int texture_muli, ItemHotbar hotbra[]){
+    char buffer[8];
+    for(int i = 0; hotbra[i].texture.height != 0; i++){
+        DrawTextureEx(hotbra[i].texture, hotbra[i].pos, 0, texture_muli, WHITE);
+        snprintf(buffer, 8, "%d", *hotbra[i].ammount);
+        DrawText(buffer, hotbra[i].pos.x, hotbra[i].pos.y, DEFAULT_FONT, BLACK);
+    }
+}
+
+void calc_pos_inventory(Vector2 Vinventory, int texture_muli, ItemHotbar hotbra[], int max){
+    for(int i = 0; i < max; i++){
+        hotbra[i].pos.x = Vinventory.x + texture_muli + (i * 9 * texture_muli);
+        hotbra[i].pos.y = Vinventory.y + texture_muli;
+    }
 }
 
 State crafting_table(){
     int texture_muli = 10;
     int pos_mouse = 0;
+    ItemHotbar hotbra[BOX_IN_HOTBAR] = {
+        [0] = {.ammount = &materials.crafting_materials.bones    , .texture = no_texture        },
+        [1] = {.ammount = &materials.crafting_materials.leather  , .texture = no_texture        },
+        [2] = {.ammount = &materials.crafting_materials.wood     , .texture = no_texture        },
+        [3] = {.ammount = &materials.crafting_materials.wool     , .texture = no_texture        },
+        [4] = {.ammount = &materials.crafting_materials.iron     , .texture = no_texture        },
+        [5] = {.ammount = &materials.crafting_materials.diamonds , .texture = texture_diamond   }
+    };
 
     Vector2 Vtable = {.x = centre_width_screen(texture_table.width * texture_muli) , .y = centre_height_screen(texture_table.height * texture_muli)};
     DrawTextureEx(texture_table, Vtable, 0, texture_muli, WHITE);
     Vector2 Vinventory = {.x = centre_width_screen(texture_inventory.width * texture_muli), .y = GetScreenHeight() - (texture_inventory.height * texture_muli)};
     DrawTextureEx(texture_inventory, Vinventory, 0, texture_muli, WHITE);
+
+    calc_pos_inventory(Vinventory, texture_muli, hotbra,BOX_IN_HOTBAR);
+
+    draw_items(texture_muli, hotbra);
     
-
-    if(IsMouseButtonReleased(MOUSE_BUTTON_LEFT)){
-        pos_mouse = which_box_crafting(Vtable, texture_muli);
-        if(pos_mouse != -1){
-            // dat item do pos_mouse
-        }
-
-
-    }
     
     return STATE_CRAFT;
 }

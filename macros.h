@@ -18,6 +18,9 @@
 
 #define TANK_DAMAGE_TRESHOLD 2
 
+#define NO_BOX_CRAFTING -1
+#define BOX_IN_HOTBAR 9 
+
 
 
 #define grow_jupr()                                               \

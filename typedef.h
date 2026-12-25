@@ -2,6 +2,7 @@
 #define TYPEDEF_H
 
 #include "macros.h"
+#include <raylib.h>
 #include <stdbool.h>
 
 typedef enum {
@@ -105,6 +106,12 @@ typedef struct {
     WhatDoICraftPlease crafting_item_name;
     CraftingMaterials needed_materials;
 } CraftingItem;
+
+typedef struct{
+    Vector2 pos;
+    int * ammount;
+    Texture2D texture;
+} ItemHotbar;
 
 typedef enum {
     DIAMOND,
