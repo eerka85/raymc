@@ -111,6 +111,7 @@ typedef struct{
     Vector2 pos;
     int * ammount;
     Texture2D texture;
+    bool ok_reset;
 } ItemHotbar;
 
 typedef enum {

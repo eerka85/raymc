@@ -1,5 +1,6 @@
 // (.)(.)
 #include "raylib.h"
+#include <iso646.h>
 #include <stdarg.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -13,7 +14,7 @@
 
 #include "menus.h"
 
-//RAYLIB FUNCTIONS
+//my RAYLIB FUNCTIONS
 int centre_width_screen(int width);
 int centre_height_screen(int height);
 
@@ -29,7 +30,9 @@ int which_box_crafting(Vector2 Vtable, int texture_muli);
 int which_box_hotbar(Vector2 Vinventory, int texture_muli);
 void draw_items(int texture_muli, ItemHotbar hotbra[]);
 void calc_pos_inventory(Vector2 Vinventory, int texture_muli, ItemHotbar hotbra[], int max);
-State crafting_table(int * picked_item);
+int not_ghonna_tell_what_this_function_does_1(int num);
+int not_ghonna_tell_what_this_function_does_2(int num);
+State crafting_table(int * picked_item, ItemHotbar hotbra[]);
 
 
 //TEXTURES??
@@ -50,6 +53,14 @@ int main(void){
     texture_inventory = LoadTexture("/home/eerka/Desktop/linux_programy/raymc/assets/i.png");
     texture_diamond = LoadTexture("/home/eerka/Desktop/linux_programy/raymc/assets/diamond.png");
     int picked_item = NO_BOX_CRAFTING;
+    ItemHotbar hotbra[BOX_IN_HOTBAR] = {
+        [0] = {.ammount = &materials.crafting_materials.bones    , .texture = no_texture      , .ok_reset = true},
+        [1] = {.ammount = &materials.crafting_materials.leather  , .texture = no_texture      , .ok_reset = true},
+        [2] = {.ammount = &materials.crafting_materials.wood     , .texture = no_texture      , .ok_reset = true},
+        [3] = {.ammount = &materials.crafting_materials.wool     , .texture = no_texture      , .ok_reset = true},
+        [4] = {.ammount = &materials.crafting_materials.iron     , .texture = no_texture      , .ok_reset = true},
+        [5] = {.ammount = &materials.crafting_materials.diamonds , .texture = texture_diamond , .ok_reset = true}
+    };
 
     materials.current_status = STATE_MENU;
 
@@ -62,7 +73,7 @@ int main(void){
                     materials.current_status = handle_normal_menus(&main_menu);
                 break;
                 case STATE_CRAFT:
-                    materials.current_status = crafting_table(&picked_item);   
+                    materials.current_status = crafting_table(&picked_item, hotbra);   
                 break;
 
                 case STATE_ERR:
@@ -333,21 +344,35 @@ void draw_items(int texture_muli, ItemHotbar hotbra[]){
 
 void calc_pos_inventory(Vector2 Vinventory, int texture_muli, ItemHotbar hotbra[], int max){
     for(int i = 0; i < max; i++){
-        hotbra[i].pos.x = Vinventory.x + texture_muli + (i * 9 * texture_muli);
-        hotbra[i].pos.y = Vinventory.y + texture_muli;
+        if(hotbra[i].ok_reset){
+            hotbra[i].pos.x = Vinventory.x + texture_muli + (i * 9 * texture_muli);
+            hotbra[i].pos.y = Vinventory.y + texture_muli;
+        }
     }
 }
 
-State crafting_table(int * picked_item){
+int not_ghonna_tell_what_this_function_does_1(int num){
+    if(num > 5){
+        return num -6;
+    }
+    else if(num > 2){
+        return num - 3;
+    }
+    return num;
+}
+
+int not_ghonna_tell_what_this_function_does_2(int num){
+    if(num > 5){
+        return 2;
+    }
+    else if(num > 2){
+        return 1;
+    }
+    return 0;
+}
+
+State crafting_table(int * picked_item, ItemHotbar hotbra[]){
     int texture_muli = 10;
-    ItemHotbar hotbra[BOX_IN_HOTBAR] = {
-        [0] = {.ammount = &materials.crafting_materials.bones    , .texture = no_texture        },
-        [1] = {.ammount = &materials.crafting_materials.leather  , .texture = no_texture        },
-        [2] = {.ammount = &materials.crafting_materials.wood     , .texture = no_texture        },
-        [3] = {.ammount = &materials.crafting_materials.wool     , .texture = no_texture        },
-        [4] = {.ammount = &materials.crafting_materials.iron     , .texture = no_texture        },
-        [5] = {.ammount = &materials.crafting_materials.diamonds , .texture = texture_diamond   }
-    };
 
     Vector2 Vtable = {.x = centre_width_screen(texture_table.width * texture_muli) , .y = centre_height_screen(texture_table.height * texture_muli)};
     DrawTextureEx(texture_table, Vtable, 0, texture_muli, WHITE);
@@ -356,20 +381,23 @@ State crafting_table(int * picked_item){
 
     calc_pos_inventory(Vinventory, texture_muli, hotbra,BOX_IN_HOTBAR);
 
-    if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)){
+    if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
         if(*picked_item == NO_BOX_CRAFTING){
             *picked_item = which_box_hotbar(Vinventory, texture_muli);
         }
         else{
-            hotbra[*picked_item].pos = GetMousePosition();
-        }
-    }
-    if(IsMouseButtonReleased(MOUSE_BUTTON_LEFT)){
-        if(*picked_item != NO_BOX_CRAFTING){
-                    just_print("%d with %d", which_box_crafting(Vtable, texture_muli), *picked_item); //tmp i need sleep ;-;
+            if(which_box_crafting(Vtable, texture_muli) != NO_BOX_CRAFTING){
+                hotbra[*picked_item].pos.x = Vtable.x + (21 * texture_muli) + (not_ghonna_tell_what_this_function_does_1(which_box_crafting(Vtable, texture_muli)) * (texture_muli * 9));
+                hotbra[*picked_item].pos.y = Vtable.y + (11 * texture_muli) + (not_ghonna_tell_what_this_function_does_2(which_box_crafting(Vtable, texture_muli)) * (texture_muli * 9));
+                hotbra[*picked_item].ok_reset = false;
+            }
+            else{
+                calc_pos_inventory(Vinventory, texture_muli, hotbra,BOX_IN_HOTBAR);
+            }
             *picked_item = NO_BOX_CRAFTING;
         }
     }
+    if(*picked_item != NO_BOX_CRAFTING) hotbra[*picked_item].pos = GetMousePosition();
 
 
     draw_items(texture_muli, hotbra);
